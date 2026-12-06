@@ -177,6 +177,6 @@ WHERE t.fy_year = '2026-27' AND t.is_active
 
 -- Navigation grants so every role can open the two new screens.
 UPDATE roles SET menus = menus || '["goals","sales-targets"]'::jsonb
-WHERE NOT (menus @> '\"goals\"'::jsonb AND menus @> '\"sales-targets\"'::jsonb);
+WHERE NOT (menus @> '["goals"]'::jsonb AND menus @> '["sales-targets"]'::jsonb);
 
 COMMIT;
